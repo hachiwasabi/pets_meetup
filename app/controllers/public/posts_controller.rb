@@ -4,8 +4,11 @@ class Public::PostsController < ApplicationController
   before_action :ensure_correct_user, only: [:edit, :update, :destroy]
 
   def index
-    @posts = Post.by_active_users.order(created_at: :desc).page(params[:page])
+    @posts = Post.by_active_users.includes({images_attachments: :blob}, :user, :tags, :favorites)
+      .order(created_at: :desc)
+      .page(params[:page])
   end
+
 
   def show
   end
