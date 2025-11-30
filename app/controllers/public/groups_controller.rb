@@ -50,12 +50,12 @@ class Public::GroupsController < ApplicationController
   end
 
   def approve
-    member.update(status: :approved)
+    @member.update(status: :approved)
     redirect_to @group, notice: "参加を承認しました"
   end
 
   def reject
-    member.update(status: :rejected)
+    @member.update(status: :rejected)
     redirect_to @group, alert: "参加を拒否しました"
   end
 
@@ -66,7 +66,7 @@ class Public::GroupsController < ApplicationController
   end
 
   def set_member
-    member = @group.group_members.find(params[:member_id])
+    @member = @group.group_members.find(params[:member_id])
   end
 
   def group_params
